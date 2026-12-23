@@ -38,7 +38,8 @@ After PR merges:
 3. Verify remote branch deleted
 4. Update ownership record (mark complete)
 
-Branch is fully owned until proven merged.
+A branch is owned until it's proven merged, or until someone takes it over
+under Pattern 5.
 
 ## Pattern 5: Collision Detection
 
@@ -53,8 +54,14 @@ An owner is active if they have a live session, or a commit or comment in the
 last day. An old claim alone doesn't make them active.
 
 To take over a branch:
-- Fetch it and keep every commit already on it. Never reset or force-push it.
-- If its worktree still holds uncommitted files, commit those first.
+- Find its old worktree with `git worktree list`. Commit what's there, leaving
+  out keys and passwords, and push it, unpushed commits included.
+- Carry on in that worktree, or remove it once everything in it is saved. Git
+  won't check out one branch in two folders, and `--force` past that can undo
+  work.
+- If the old worktree is on a machine you can't reach, say so on the pull
+  request, because unsaved work may be there.
+- Keep every commit already on the branch. Never reset or force-push it.
 - Put your name in the ownership record, and say so on the pull request.
 
 An unfinished branch with no active owner is work waiting for someone.
