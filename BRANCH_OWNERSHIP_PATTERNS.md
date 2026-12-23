@@ -42,13 +42,23 @@ Branch is fully owned until proven merged.
 
 ## Pattern 5: Collision Detection
 
-Before reusing branch name:
-1. Check if ANY agent has ownership claim
-2. If yes: STOP (even if inactive)
-3. If no: claim ownership
-4. Create new branch with unique timestamp
+Before reusing a branch name:
+1. Fetch, then check for an ownership claim, commits or a pull request on it
+2. If the owner is active: leave their branch alone and make your own from the
+   shared base
+3. If the owner is gone and the work is now yours: take the branch over (below)
+4. If nobody has it: claim ownership and create the branch
 
-Multi-agent safety requires collision detection.
+An owner is active if they have a live session, or a commit or comment in the
+last day. An old claim alone doesn't make them active.
+
+To take over a branch:
+- Fetch it and keep every commit already on it. Never reset or force-push it.
+- If its worktree still holds uncommitted files, commit those first.
+- Put your name in the ownership record, and say so on the pull request.
+
+An unfinished branch with no active owner is work waiting for someone.
+It is not a reason to stop.
 
 ## Pattern 6: Proof of Work
 
